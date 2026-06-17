@@ -4,6 +4,8 @@ import axios from "axios";
 
 import { Link, useNavigate } from "react-router-dom";
 
+const API_URL = import.meta.env.VITE_API_URL || "https://project-management-backend-yhy6.onrender.com";
+
 function Login() {
 
   const [email, setEmail] = useState("");
@@ -16,11 +18,16 @@ function Login() {
 
     e.preventDefault();
 
+    if (!email.trim() || !password.trim()) {
+      alert("Please enter both email and password.");
+      return;
+    }
+
     try {
 
       const response = await axios.post(
 
-        "https://project-management-backend-yhy6.onrender.com/api/auth/login",
+        `${API_URL}/api/auth/login`,
 
         {
           email,
@@ -43,9 +50,11 @@ function Login() {
 
     } catch (error) {
 
-      console.log(error);
+      console.log(error.response?.data || error);
 
-      alert("Login Failed");
+      const message = error.response?.data?.message || "Login Failed";
+
+      alert(message);
 
     }
 
